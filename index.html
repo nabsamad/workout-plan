@@ -189,7 +189,7 @@
     padding:11px 22px; min-height:46px; font-size:15px; }
   .install-btn[hidden]{ display:none; }
   .ih-dismiss{ border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px;
-    padding:9px 16px; font-weight:700; font-size:13.5px; min-height:42px; }
+    padding:9px 16px; font-weight:700; font-size:13.5px; min-height:44px; }
 
   /* ---------- Today's workout / finish ---------- */
   .today{ margin-top:26px; border:1px solid var(--line); background:linear-gradient(180deg,var(--today-top),var(--panel)); box-shadow:var(--shadow);
@@ -1587,6 +1587,26 @@
     padding:12px 10px; box-shadow:none; }
   .say-rest-row .voice-btn{ border-width:1px; }
   .say-rest-row .voice-btn[hidden]{ display:none; }
+  .today-install{ margin-top:10px; border:1px solid var(--line); border-radius:18px;
+    background:var(--panel2); padding:16px; display:flex; gap:14px; align-items:center; }
+  .today-install[hidden]{ display:none; }
+  .today-install-icon{ flex:0 0 auto; width:48px; height:48px; border-radius:14px;
+    border:1px solid var(--line); background:var(--panel); display:grid; place-items:center;
+    color:var(--sage-dark); }
+  .today-install-copy{ flex:1 1 auto; min-width:0; }
+  .today-install-copy b{ display:block; font-size:17px; line-height:1.25; }
+  .today-install-copy p{ margin:5px 0 0; color:var(--muted); font-size:14px; line-height:1.45; }
+  .today-install-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .today-install-btn,.today-install-dismiss{ min-height:44px; border-radius:999px;
+    font:inherit; font-weight:800; cursor:pointer; }
+  .today-install-btn{ border:0; background:var(--sage-btn); color:var(--on-sage-btn);
+    padding:11px 18px; font-size:14.5px; }
+  .today-install-dismiss{ border:1px solid var(--line); background:transparent;
+    color:var(--muted); padding:10px 15px; font-size:14px; }
+  @media (max-width:560px){
+    .today-install{ align-items:flex-start; padding:15px; }
+    .today-install-icon{ width:44px; height:44px; }
+  }
   .today .group-label{ margin:24px 0 10px; }
   .adjust-card{ border:1px solid var(--line); border-radius:18px;
     background:var(--panel); padding:16px; }
@@ -1893,6 +1913,17 @@
       <button class="voice-btn" id="voiceBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span>Say what happened</span></button>
       <button class="log-rest-btn" id="logRestBtn" type="button">Log rest day</button>
     </div>
+    <section class="today-install" id="todayInstall" aria-labelledby="todayInstallTitle" hidden>
+      <span class="today-install-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M8.8 11.2 12 14.4l3.2-3.2M12 18.5h.01"/></svg></span>
+      <div class="today-install-copy">
+        <b id="todayInstallTitle">Add 6/SPLIT to your Home Screen</b>
+        <p>Open it like an app, works offline, no App Store. <span id="todayInstallHow">In Safari, tap Share, then Add to Home Screen.</span></p>
+        <div class="today-install-actions">
+          <button class="today-install-btn" id="todayInstallBtn" type="button">Add to Home Screen</button>
+          <button class="today-install-dismiss" id="todayInstallDismiss" type="button">Not now</button>
+        </div>
+      </div>
+    </section>
     <p class="group-label" id="adjustTodayLabel">Adjust today</p>
     <div class="adjust-card">
     <div class="switch-row">
@@ -2111,10 +2142,10 @@
   <div class="install-hint" id="installHint" hidden>
     <span class="ih-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 18.5h.01"/></svg></span>
     <div class="ih-text">
-      <b>Install the app</b>
-      <span id="installHintText">Put 6/SPLIT on your home screen for full-screen, one-tap access at the gym. It takes a few seconds, a link can't install itself, so here's the button.</span>
+      <b>Add 6/SPLIT to your Home Screen</b>
+      <span id="installHintText">Open it like an app, works offline, no App Store. In Safari, tap Share, then Add to Home Screen.</span>
     </div>
-    <button class="install-btn" id="installBtn" type="button">Install the app</button>
+    <button class="install-btn" id="installBtn" type="button">Add to Home Screen</button>
     <button class="ih-dismiss" id="installDismiss" type="button">Not now</button>
   </div>
 
@@ -2236,7 +2267,7 @@
 <div class="celebrate" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle">
   <div class="celebrate-card install-card">
     <p class="cel-kicker">Install the app</p>
-    <h2 id="installSheetTitle">Add 6/SPLIT to your home screen</h2>
+    <h2 id="installSheetTitle">Add 6/SPLIT to your Home Screen</h2>
     <p class="cel-sub" id="installSheetSub"></p>
     <ol class="install-steps" id="installSteps"></ol>
     <div class="cel-actions">
@@ -2686,7 +2717,7 @@ window.SIX_CONFIG = {
   function track(name, props){
     if(dnt) return;
     var p=cleanProps(props);
-    p.app_version="v46";
+    p.app_version="v47";
     if(firstSeen) p.first_seen=firstSeen;
     var ts=new Date().toISOString();
     if(phReady && phCapture(name, p, ts)) return;
@@ -7632,37 +7663,70 @@ var APP_NAME="6/SPLIT", APP_FULL_NAME="6/SPLIT";
   }
   var hint=document.getElementById("installHint");
   var installBtn=document.getElementById("installBtn");
+  var todayCard=document.getElementById("todayInstall");
+  var todayBtn=document.getElementById("todayInstallBtn");
+  var todayHow=document.getElementById("todayInstallHow");
   var sheet=document.getElementById("installSheet");
   var standalone=window.matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
+  var ua=navigator.userAgent, isIOS=/iphone|ipad|ipod/i.test(ua), isAndroid=/android/i.test(ua);
+  var deferredInstall=null;
+  function installSnoozed(){
+    var until=storeGet("six.v1.installDismissedUntil",0);
+    return typeof until==="number" && until>Date.now();
+  }
+  function syncInstallUI(){
+    if(todayCard) todayCard.hidden=standalone || installSnoozed();
+    if(hint) hint.hidden=standalone;
+    var label=deferredInstall ? "Install 6/SPLIT" : "Add to Home Screen";
+    if(todayBtn) todayBtn.textContent=label;
+    if(installBtn) installBtn.textContent=label;
+    if(todayHow){
+      todayHow.textContent=isIOS
+        ? "In Safari, tap Share, then Add to Home Screen."
+        : deferredInstall
+          ? "Tap Install 6/SPLIT and confirm."
+          : isAndroid
+            ? "Tap the button for the browser steps."
+            : "Tap the button for the install steps.";
+    }
+    var hintText=document.getElementById("installHintText");
+    if(hintText) hintText.textContent="Open it like an app, works offline, no App Store. "+
+      (isIOS ? "In Safari, tap Share, then Add to Home Screen."
+       : deferredInstall ? "Tap Install 6/SPLIT and confirm."
+       : "Tap the button for the install steps.");
+  }
+  function snoozeInstall(source){
+    storeSet("six.v1.installDismissedUntil",Date.now()+7*24*60*60*1000);
+    syncInstallUI();
+    if(window.sixTrack) sixTrack("install_prompt_dismissed",{via:source,snooze_days:7});
+  }
+  window.sixInstallSnoozed=installSnoozed;
+  window.sixSnoozeInstall=snoozeInstall;
+  window.sixSyncInstallUI=syncInstallUI;
   window.addEventListener("appinstalled",function(){
-    hint.hidden=true;
+    standalone=true; syncInstallUI();
     if(window.sixTrack) sixTrack("app_installed",{});
   });
-  if(standalone || storeGet("six.v1.installDismissed",false)) return;
-  /* after value, not before: the attraction module unhides this once
-     the lifter has completed a demo or banked a workout */
-  hint.hidden=true;
-  var deferredInstall=null;
   window.addEventListener("beforeinstallprompt",function(ev){
-    ev.preventDefault(); deferredInstall=ev;
+    ev.preventDefault(); deferredInstall=ev; syncInstallUI();
   });
   function openInstallSheet(){
-    var ua=navigator.userAgent, steps, sub;
-    if(/iphone|ipad|ipod/i.test(ua)){
-      sub="On iPhone and iPad, apps from the web install through Safari's Share menu:";
+    var steps, sub;
+    if(isIOS){
+      sub="On iPhone and iPad, add it through Safari's Share menu:";
       steps=["Tap the <b>Share</b> button in Safari (the square with an arrow pointing up).",
              "Scroll down and tap <b>Add to Home Screen</b>.",
-             "Tap <b>Add</b>, "+APP_NAME+" lands on your home screen and opens full-screen like an app."];
-    } else if(/android/i.test(ua)){
+             "Tap <b>Add</b>. "+APP_NAME+" opens like an app and works offline."];
+    } else if(isAndroid){
       sub="On Android, install it from your browser menu:";
-      steps=["Tap the <b>⋮ menu</b> in Chrome (top right).",
+      steps=["Tap the <b>browser menu</b>.",
              "Tap <b>Install app</b> or <b>Add to Home screen</b>.",
-             "Confirm, "+APP_NAME+" gets its own icon and opens full-screen."];
+             "Confirm. "+APP_NAME+" opens like an app and works offline."];
     } else {
       sub="On a computer, install it from the address bar or browser menu:";
       steps=["Look for the <b>install icon</b> at the right end of the address bar, or open the browser <b>menu</b>.",
-             "Choose <b>Install "+APP_NAME+"</b> / <b>Save and share → Install page as app</b>.",
-             "On your phone it's even better: open this link there and use <b>Add to Home Screen</b>."];
+             "Choose <b>Install "+APP_NAME+"</b>.",
+             "On your phone, open this link and use <b>Add to Home Screen</b>."];
     }
     document.getElementById("installSheetSub").textContent=sub;
     var list=document.getElementById("installSteps"); list.innerHTML="";
@@ -7677,28 +7741,38 @@ var APP_NAME="6/SPLIT", APP_FULL_NAME="6/SPLIT";
     sheet.classList.remove("open");
     document.body.style.overflow="";
   }
-  installBtn.addEventListener("click",function(){
+  function triggerInstall(source){
+    if(window.sixTrack) sixTrack("install_prompt_clicked",{via:source,has_browser_prompt:!!deferredInstall});
     if(deferredInstall){
-      /* the browser's own install dialog (beforeinstallprompt) */
-      deferredInstall["prompt"]();
-      deferredInstall.userChoice.then(function(choice){
+      var promptEvent=deferredInstall;
+      promptEvent.prompt();
+      promptEvent.userChoice.then(function(choice){
         if(window.sixTrack) sixTrack(choice.outcome==="accepted"?"install_prompt_accepted":"install_prompt_dismissed",{via:"browser_prompt"});
-        if(choice.outcome==="accepted") hint.hidden=true;
-        deferredInstall=null;
-      });
+        if(choice.outcome==="accepted"){ standalone=true; }
+        deferredInstall=null; syncInstallUI();
+      }).catch(function(){ deferredInstall=null; syncInstallUI(); openInstallSheet(); });
     } else {
       openInstallSheet();
     }
-  });
+  }
+  window.sixTriggerInstall=triggerInstall;
+  if(installBtn) installBtn.addEventListener("click",function(){ triggerInstall("more"); });
+  if(todayBtn) todayBtn.addEventListener("click",function(){ triggerInstall("today"); });
+  var todayDismiss=document.getElementById("todayInstallDismiss");
+  if(todayDismiss) todayDismiss.addEventListener("click",function(){ snoozeInstall("today"); });
   document.getElementById("installSheetClose").addEventListener("click",closeInstallSheet);
   sheet.addEventListener("click",function(ev){ if(ev.target===sheet) closeInstallSheet(); });
   document.addEventListener("keydown",function(ev){
     if(ev.key==="Escape" && sheet.classList.contains("open")) closeInstallSheet();
   });
   document.getElementById("installDismiss").addEventListener("click",function(){
-    hint.hidden=true; storeSet("six.v1.installDismissed",true);
-    if(window.sixTrack) sixTrack("install_prompt_dismissed",{via:"hint"});
+    snoozeInstall("more");
+    if(hint) hint.hidden=standalone;
   });
+  syncInstallUI();
+  if(!standalone && !installSnoozed() && window.sixTrack){
+    sixTrack("install_prompt_shown",{via:"today"});
+  }
 })();
 
 /* ---------- copy ---------- */
@@ -11137,7 +11211,7 @@ function maybeInstallCoach(source){
   if(coachShown) return;
   var standalone=window.matchMedia("(display-mode: standalone)").matches ||
     navigator.standalone===true;
-  if(standalone || storeGet("six.v1.installDismissed",false)) return;
+  if(standalone || (window.sixInstallSnoozed && window.sixInstallSnoozed())) return;
   coachShown=true;
   var hint=document.getElementById("installHint");
   if(hint) hint.hidden=false;
@@ -11145,26 +11219,23 @@ function maybeInstallCoach(source){
   if(!mount || mount.firstChild) return;
   var ua=navigator.userAgent, isIOS=/iphone|ipad|ipod/i.test(ua);
   var card=el("section","install-coach");
-  card.setAttribute("aria-label","Add 6/SPLIT to your home screen");
-  card.innerHTML="<b>Keep the ladder one tap away</b><p>"+
-    (isIOS
-      ? "Add 6/SPLIT to your home screen: tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>. Full-screen at the gym, your streak saved on this device."
-      : "Install 6/SPLIT for full-screen, one-tap access at the gym. Your streak and history stay saved on this device.")+
+  card.setAttribute("aria-label","Add 6/SPLIT to your Home Screen");
+  card.innerHTML="<b>Add 6/SPLIT to your Home Screen</b><p>Open it like an app, works offline, no App Store. "+
+    (isIOS ? "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>." : "One tap from your Home Screen at the gym.")+
     "</p>";
   var actions=el("div","attract-actions");
-  if(!isIOS){
-    var install=el("button","btn primary-attract","Install the app"); install.type="button";
-    install.addEventListener("click",function(){
-      var b=document.getElementById("installBtn"); if(b) b.click();
-    });
-    actions.appendChild(install);
-  }
+  var install=el("button","btn primary-attract","Add to Home Screen"); install.type="button";
+  install.style.minHeight="44px";
+  install.addEventListener("click",function(){
+    if(window.sixTriggerInstall) window.sixTriggerInstall("coach_"+source);
+  });
+  actions.appendChild(install);
   var dismiss=el("button","btn","Not now"); dismiss.type="button";
+  dismiss.style.minHeight="44px";
   dismiss.addEventListener("click",function(){
-    storeSet("six.v1.installDismissed",true);
     card.remove();
-    var h=document.getElementById("installHint"); if(h) h.hidden=true;
-    track("install_prompt_dismissed",{via:"coach_"+source});
+    if(window.sixSnoozeInstall) window.sixSnoozeInstall("coach_"+source);
+    else track("install_prompt_dismissed",{via:"coach_"+source});
   });
   actions.appendChild(dismiss);
   card.appendChild(actions);
