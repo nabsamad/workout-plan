@@ -2600,8 +2600,8 @@
    then flush automatically on the first load after activation.
    ===================================================================== */
 window.SIX_CONFIG = {
-  kitFormId: "",                              /* <-- paste Kit form ID here */
-  posthogKey: "",                             /* <-- paste PostHog project key here */
+  kitFormId: "10385336",
+  posthogKey: "phc_khuW6mUdrZo2qGhpZ44wP4AbrnvHjnh9zkyJY6uKKhEy",
   posthogHost: "https://us.i.posthog.com"
 };
 
@@ -2686,7 +2686,7 @@ window.SIX_CONFIG = {
   function track(name, props){
     if(dnt) return;
     var p=cleanProps(props);
-    p.app_version="v45";
+    p.app_version="v46";
     if(firstSeen) p.first_seen=firstSeen;
     var ts=new Date().toISOString();
     if(phReady && phCapture(name, p, ts)) return;
